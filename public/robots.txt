@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://averagecalculatorabid.vercel.app/sitemap.xml
