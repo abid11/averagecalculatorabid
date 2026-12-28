@@ -49,7 +49,7 @@ const DEFAULT_WEIGHTED_ROWS: WeightedRow[] = [
 
 function loadHistory(): HistoryEntry[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_HISTORY_KEY);
+    const raw = (typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_HISTORY_KEY) : null);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.slice(0, 12) : [];

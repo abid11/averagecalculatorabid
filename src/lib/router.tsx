@@ -17,8 +17,8 @@ function normalizePath(rawPath: string): string {
   return trimmed.startsWith('/') ? trimmed || '/' : `/${trimmed}`;
 }
 
-export function RouterProvider({ children }: { children: React.ReactNode }) {
-  const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
+export function RouterProvider({ children, initialPath }: { children: React.ReactNode; initialPath?: string }) {
+  const [path, setPath] = useState<string>(() => normalizePath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')));
 
   useEffect(() => {
     const handlePopState = () => {

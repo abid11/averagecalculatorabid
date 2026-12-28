@@ -11,7 +11,7 @@ export function CookieBanner() {
   useEffect(() => {
     setMounted(true);
     try {
-      const saved = window.localStorage.getItem(STORAGE_COOKIE_KEY);
+      const saved = (typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_COOKIE_KEY) : null);
       if (saved === 'accepted' || saved === 'rejected') {
         setConsent(saved);
       } else {
